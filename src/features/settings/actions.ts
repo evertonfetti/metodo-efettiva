@@ -24,8 +24,9 @@ export async function saveMethodAction(_: FormState, fd: FormData): Promise<Form
   try {
     const user = await requireUser();
     assertRole(user, "OWNER");
-    const phases = [0, 1, 2, 3, 4].map((i) => ({
+    const phases = [0, 1, 2, 3].map((i) => ({
       code: String(fd.get(`phase.${i}.code`) ?? ""),
+      window: String(fd.get(`phase.${i}.window`) ?? "").trim() || undefined,
       name: String(fd.get(`phase.${i}.name`) ?? "").trim(),
       gate: String(fd.get(`phase.${i}.gate`) ?? "").trim(),
     }));

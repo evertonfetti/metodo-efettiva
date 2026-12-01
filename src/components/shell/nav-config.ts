@@ -9,6 +9,7 @@ import {
   FolderKanban,
   LayoutDashboard,
   LineChart,
+  Rocket,
   SlidersHorizontal,
   Target,
   Telescope,
@@ -28,6 +29,7 @@ export const GLOBAL_NAV: NavItem[] = [
   { label: "Visão geral", href: "/dashboard", icon: LayoutDashboard },
   { label: "Clientes", href: "/clientes", icon: Building2, matchPrefix: false },
   { label: "Biblioteca de processos", href: "/biblioteca", icon: BookOpen, matchPrefix: true },
+  { label: "Playbook de resultado", href: "/playbook", icon: Rocket, matchPrefix: true },
   { label: "Configurações", href: "/configuracoes", icon: SlidersHorizontal, matchPrefix: true },
 ];
 

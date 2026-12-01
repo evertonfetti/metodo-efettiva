@@ -135,3 +135,14 @@ PRÓXIMO PASSO: MVP das fases 0–7 entregue. Pendências: (1) aceite real da IA
 | Item | Status | Evidência |
 |---|---|---|
 | Modelo em branco (XLSX com exemplos), exportação dos dados atuais e importação com conferência prévia | DONE | `src/features/workbook/*`, rota `GET /api/v1/clients/:id/planilha?modo=modelo|dados`, telas `/clientes/:id/planilha`; `tests/integration/workbook.test.ts` (4 testes: modelo, conferência sem gravar, aplicação por partes e idempotência, validação, isolamento/VIEWER); E2E no navegador `scripts/e2e/planilha.ts` (exporta e reimporta sem alterações) |
+
+## Fase 7 — Playbook de resultado
+
+| Item | Status | Evidência |
+|---|---|---|
+| Página `/playbook`: 87 processos em 8 pilares (impacto, esforço, fase, como implantar), 4 fases, quick wins por segmento, 12 indicadores com situação no sistema | DONE | `tests/unit/playbook.test.ts`; build com rota `/playbook` |
+| Ficha do processo da biblioteca mostra o processo equivalente do playbook | DONE | `biblioteca/[code]/page.tsx` |
+| 4 fases do playbook na configuração, jornada e dashboard | DONE | `journeyStates` testado |
+| Indicadores do pilar 8 sem dados (leads, 1ª resposta, agendamento, NPS, CAC/LTV, ciclo, recompra) | TODO | exigem entidade de lead e custos |
+| Pilar 0: RFM, unit economics, plano de 90 dias com aceite, cliente oculto | TODO | — |
+| Prova de resultado: honorários, receita por ação, ROI da consultoria | TODO | — |

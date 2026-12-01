@@ -13,6 +13,7 @@ import { orNotFound } from "@/lib/page";
 import { getProcess, getProcessRevision } from "@/features/processes/service";
 import { SHEET_SECTIONS, type ProcessSnapshot } from "@/features/processes/content";
 import { formatDateTime } from "@/lib/format";
+import { playbookByCatalog } from "@/features/playbook/data";
 import { cn } from "@/lib/utils";
 
 type Params = { params: Promise<{ code: string }>; searchParams: Promise<{ v?: string; salvo?: string }> };
@@ -30,6 +31,7 @@ export default async function ProcessPage({ params, searchParams }: Params) {
   const viewing = Number.isInteger(version) && version > 0 && version !== p.currentVersion ? await orNotFound(getProcessRevision(code, version)) : null;
   const snap: ProcessSnapshot = viewing ? viewing.snapshot : { code: p.code, domainCode: p.domainCode, name: p.name, objective: p.objective, content: p.content };
   const canEdit = user.role !== "VIEWER";
+  const playbook = playbookByCatalog(p.code);
 
   return (
     <>
@@ -59,6 +61,12 @@ export default async function ProcessPage({ params, searchParams }: Params) {
                 <ProcessCodeChip code={p.code} />
                 <span className="text-xs font-bold tracking-[0.5px] text-text-subtle uppercase">{p.domainName}</span>
               </div>
+              {playbook.length ? (
+                <p className="rounded-[8px] bg-surface-sunken px-4 py-2 text-sm">
+                  <span className="font-bold">No Playbook de resultado: </span>
+                  {playbook.map((x, i) => <span key={x.code}>{i ? " · " : ""}<Link href={`/playbook?pilar=${x.pillar}`} className="font-semibold text-navy hover:underline">{x.code} {x.name}</Link> ({x.impact === "Alto" && x.effort === "Baixo" ? "quick win" : `impacto ${x.impact.toLowerCase()}, esforço ${x.effort.toLowerCase()}`})</span>)}
+                </p>
+              ) : null}
               <section>
                 <h2 className="text-xs font-bold tracking-[0.5px] text-text-muted uppercase">Objetivo</h2>
                 <p className="mt-1 leading-relaxed">{snap.objective}</p>

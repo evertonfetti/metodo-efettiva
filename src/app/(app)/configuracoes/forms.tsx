@@ -12,7 +12,7 @@ function Feedback({ state }: { state: FormState }) {
   return null;
 }
 
-export function MethodForm({ phases, labels, canEdit }: { phases: { code: string; name: string; gate: string }[]; labels: string[]; canEdit: boolean }) {
+export function MethodForm({ phases, labels, canEdit }: { phases: { code: string; name: string; gate: string; window?: string }[]; labels: string[]; canEdit: boolean }) {
   const [state, action, pending] = useActionState<FormState, FormData>(saveMethodAction, {});
   return (
     <form action={action} className="flex flex-col gap-6">
@@ -21,6 +21,7 @@ export function MethodForm({ phases, labels, canEdit }: { phases: { code: string
         {phases.map((p, i) => (
           <div key={p.code} className="grid gap-2 rounded-[8px] border border-border p-3 md:grid-cols-[160px_1fr]">
             <input type="hidden" name={`phase.${i}.code`} value={p.code} />
+            <input type="hidden" name={`phase.${i}.window`} value={p.window ?? ""} />
             <div className="flex flex-col gap-1">
               <Label htmlFor={`phase-${i}-name`}>Fase {i + 1}</Label>
               <Input id={`phase-${i}-name`} name={`phase.${i}.name`} defaultValue={p.name} required maxLength={40} />
@@ -28,7 +29,7 @@ export function MethodForm({ phases, labels, canEdit }: { phases: { code: string
             </div>
             <div className="flex flex-col gap-1">
               <Label htmlFor={`phase-${i}-gate`}>Gate mínimo de saída</Label>
-              <Input id={`phase-${i}-gate`} name={`phase.${i}.gate`} defaultValue={p.gate} required maxLength={200} />
+              <Input id={`phase-${i}-gate`} name={`phase.${i}.gate`} defaultValue={p.gate} required maxLength={300} />
               <FieldError message={state.fieldErrors?.[`${i}.gate`]} />
             </div>
           </div>

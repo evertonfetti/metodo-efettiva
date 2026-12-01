@@ -2,15 +2,15 @@ import { z } from "zod";
 
 /** Fases do método EFETTIVA (Anexo D) — configuráveis em Configurações. */
 export const methodPhasesSchema = z
-  .array(z.object({ code: z.string().min(1).max(20), name: z.string().min(2).max(40), gate: z.string().min(2).max(200) }))
-  .length(5, "São exatamente 5 fases.");
+  .array(z.object({ code: z.string().min(1).max(20), name: z.string().min(2).max(40), gate: z.string().min(2).max(300), window: z.string().max(40).optional() }))
+  .length(4, "São exatamente 4 fases.");
 
+/** Fases do Playbook de Processos de Resultado (0–180 dias). Gate = critério de avanço do playbook. */
 export const DEFAULT_METHOD_PHASES: z.infer<typeof methodPhasesSchema> = [
-  { code: "DIAGNOSE", name: "Diagnosticar", gate: "Diagnóstico revisado e baseline/limitações registradas" },
-  { code: "ACTIVATE", name: "Ativar", gate: "Ao menos uma intervenção prioritária planejada e em piloto" },
-  { code: "STRUCTURE", name: "Estruturar", gate: "Processo documentado, responsável, treinamento, controle e evidência" },
-  { code: "SCALE", name: "Escalar", gate: "Piloto validado e expansão aprovada" },
-  { code: "SUSTAIN", name: "Sustentar", gate: "Equipe do cliente opera e indicadores/auditoria comprovam aderência" },
+  { code: "EXPLORACAO", name: "Exploração", window: "Semanas 1–3", gate: "Linha de base aprovada e plano de 90 dias assinado; primeira venda gerada pelos quick wins" },
+  { code: "LAPIDACAO", name: "Lapidação", window: "Mês 1–3", gate: "CRM com 100% dos leads; SLA batido 4 semanas seguidas; follow-up rodando em todas as propostas" },
+  { code: "ESCALA", name: "Escala", window: "Mês 4–6", gate: "CAC e conversão estáveis por 2 meses; aumento de verba sem queda de conversão" },
+  { code: "EXTRACAO", name: "Extração", window: "Mês 6+", gate: "Metas do ciclo batidas → novas metas e novo ciclo; renovação do contrato" },
 ];
 
 /** Rótulos da escala 0–5 do diagnóstico (UI_LAYOUT §4 QuestionCard). */
