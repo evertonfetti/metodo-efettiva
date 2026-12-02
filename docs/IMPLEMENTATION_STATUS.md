@@ -146,3 +146,16 @@ PRÓXIMO PASSO: MVP das fases 0–7 entregue. Pendências: (1) aceite real da IA
 | Indicadores do pilar 8 sem dados (leads, 1ª resposta, agendamento, NPS, CAC/LTV, ciclo, recompra) | TODO | exigem entidade de lead e custos |
 | Pilar 0: RFM, unit economics, plano de 90 dias com aceite, cliente oculto | TODO | — |
 | Prova de resultado: honorários, receita por ação, ROI da consultoria | TODO | — |
+
+### Pendências e como retomar (registrado em 02/12/2026)
+
+Última entrega: commit `bbd38fa` (playbook no sistema + 4 fases). Retomar lendo este arquivo e `docs/DECISIONS.md` (seção "Playbook de Processos de Resultado").
+
+| Pendência | Status | Detalhe |
+|---|---|---|
+| Deploy Easypanel: `Segmentation fault` (exit 139) em `npx prisma generate` | BLOCKED (ambiente) | Build local em Docker passou. Tentar novo deploy; se persistir, trocar a base do Dockerfile de `node:24-slim` para `node:22-slim` (decisão do usuário) |
+| Apostila (`docs/apostila`): regerar PDF | TODO | Texto de `build.py` já usa as 4 fases, mas as capturas da jornada ainda mostram 5 cartões; falta capítulo "Playbook de resultado". Regerar com `scripts/e2e/capturas-apostila.ts` + `build.py` (banco descartável, ver `docs/apostila/README.md`) |
+| Pilar 0: RFM, unit economics (CAC, LTV, payback), ICE 1–10, plano de 90 dias com aceite do dono, cliente oculto, entrevistas de ganho/perda | TODO | Próximo passo sugerido |
+| 7 indicadores do pilar 8 sem dados (leads por origem, custo por lead, 1ª resposta, agendamento, comparecimento, NPS, CAC/LTV) | TODO | **Decisão aberta:** entidade de lead própria (CRM leve) ou importação de leads por planilha |
+| Prova de resultado: honorários, receita por ação (etiqueta), ROI da consultoria, ganhos não financeiros, case | TODO | `results/report.ts` hoje sai "não mensurado" sem investimento informado |
+| Vínculo playbook ↔ catálogo (146) | PARTIAL | Aproximado, ~20 processos do playbook sem equivalente (lista em `src/features/playbook/data.ts`, `catalog` vazio) |
